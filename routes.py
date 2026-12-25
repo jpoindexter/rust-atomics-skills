@@ -1,0 +1,58 @@
+"""Local heading counts, curated paths, search vocabulary and experiment links."""
+ANCHORS = (34, 16, 26, 9, 13, 14, 38, 21, 28, 10)
+AREAS = (
+    "Ownership, threads and guards", "Atomic state transitions", "Ordering and visibility",
+    "Exclusive access", "Channels and slot ownership", "Allocation lifetime",
+    "Hardware and measurement", "Operating system waits", "Lock protocols",
+    "Alternative designs",
+)
+FLOWS = {
+    "audio": "callback-budget control-stream stale-result handoff-slots retire-buffer",
+    "shutdown": "thread-start stop-flag channel-contract unread-drop join-workers",
+    "publication": "access-conflict ordering-legality ordering-proof publish-payload release-chain handoff-slots",
+    "counter": "atomic-width atomic-update cas-retry update-closure ticket-exhaustion stats-snapshot",
+    "initialization": "lazy-scalar init-winner init-pointer last-owner",
+    "diagnose": "trace-events wait-cycle predicate-wait park-interference ordering-experiment",
+    "guard": "mutex-boundary wait-cycle guard-scope poison-recovery guard-capability forget-safe",
+    "traits": "ownership-model cell-choice cell-access send-sync guard-capability",
+    "channel": "channel-contract queue-capacity channel-states linear-endpoints slot-publication receiver-affinity unread-drop",
+    "arc": "strong-count count-overflow weak-lifetime weak-upgrade last-owner arc-lifecycle-test",
+    "reclaim": "aba-identity rcu-snapshot list-retirement retire-buffer",
+    "wake": "predicate-wait park-token park-interference condvar-generation waiter-accounting notification-eligibility wake-wrap",
+    "mutex": "spin-handoff spin-budget parked-mutex mutex-contention-bit mutex-benchmark",
+    "fairness": "reader-policy rwlock-encoding writer-wait-word writer-admission priority-inversion",
+    "portability": "wait-backend pthread-lifetime futex-handshake darwin-lock windows-address-wait",
+    "performance": "mutex-benchmark false-sharing cas-traffic inspect-codegen ordering-experiment",
+}
+LABS = {
+    "publish": "publish-payload", "increment": "atomic-update", "claim": "cas-retry",
+    "cancel": "stale-result", "backpressure": "channel-contract", "reclaim": "retire-buffer",
+    "predicate": "predicate-wait", "aba": "aba-identity", "guard": "guard-scope",
+}
+TERMS = {
+    "wait-cycle": "deadlock deadlocks hang nested order",
+    "ordering-legality": "invalid ordering compiler invalid_atomic_ordering",
+    "ordering-layers": "weak memory model hardware",
+    "queue-capacity": "capacity size burst backlog",
+    "callback-budget": "audio callback glitch glitches dropouts stutter deadline underruns",
+    "control-stream": "coalesce fader parameter queue controls",
+    "retire-buffer": "free drop last audio arc teardown destructor buffer",
+    "stale-result": "late stale track replacement cue seek old worker results generation",
+    "ordering-proof": "memory ordering happens before proof",
+    "publish-payload": "release acquire publish publication flag ready payload",
+    "guard-scope": "temporary lock held long guard lifetime",
+    "predicate-wait": "condvar condition variable lost wakeup wakeups spurious missed notification",
+    "writer-admission": "rwlock writer starvation fairness",
+    "cas-retry": "compare exchange retry cas compare_exchange_weak",
+    "aba-identity": "aba problem reuse",
+    "send-sync": "send sync unsafe auto trait bounds",
+    "atomic-update": "lost updates counter increment race fetch add",
+    "false-sharing": "cache line padding false sharing",
+    "channel-contract": "bounded queue backpressure channel full",
+    "weak-upgrade": "weak upgrade resurrection",
+    "arc-lifecycle-test": "miri reference count tests",
+    "sequence-snapshot": "seqlock sequence snapshot",
+    "darwin-lock": "macos os unfair lock darwin",
+    "futex-handshake": "linux futex wait wake",
+    "rcu-snapshot": "read copy update rcu",
+}

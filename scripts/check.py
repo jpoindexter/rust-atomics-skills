@@ -1,0 +1,59 @@
+"""Exercise the user entrypoints, including a disposable install."""
+from pathlib import Path
+import argparse
+import subprocess
+import sys
+import tempfile
+
+root = Path(__file__).resolve().parents[1]
+runner = root / "run.py"
+install = root / "scripts/install.py"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--rust", action="store_true", help="compile and run the bundled Rust examples")
+args = parser.parse_args()
+
+
+def call(script, *params, expected=0):
+    run = subprocess.run([sys.executable, "-B", script, *params], capture_output=True,
+                         text=True, timeout=90)
+    if run.returncode != expected:
+        raise RuntimeError(f"{params}: exit {run.returncode}\n{run.stdout}\n{run.stderr}")
+    return run.stdout
+
+
+def require(condition, detail):
+    if not condition:
+        raise RuntimeError(detail)
+
+
+print(call(runner, "check").strip())
+with tempfile.TemporaryDirectory() as folder:
+    dest = Path(folder) / "user skills"
+    conflict = dest / "ral-stale-result"
+    conflict.mkdir(parents=True)
+    call(install, "--root", dest, expected=2)
+    require(list(dest.iterdir()) == [conflict], "partial installation")
+    conflict.rmdir()
+    call(install, "--root", dest)
+    call(install, "--root", dest, "--check")
+    run = dest / "rust-atomics/scripts/run.py"
+    for query, task in {
+        "lost wakeup": "predicate-wait", "ABA": "aba-identity", "stale track load": "stale-result",
+        "drop last Arc on audio thread": "retire-buffer", "false sharing": "false-sharing",
+        "rust audio callback glitches": "callback-budget", "release acquire publication": "publish-payload",
+        "weak memory": "ordering-layers", "Send Sync": "send-sync", "deadlock": "wait-cycle",
+    }.items():
+        require(call(run, "find", query).split()[0] == "ral-" + task, query)
+    require("ral-publish-payload" in call(run, "anchor", "3.9"), "anchor mismatch")
+    require("ral-retire-buffer" in call(run, "flow", "audio"), "missing retirement step")
+    require("## Check" in call(run, "show", "stale-result"), "missing procedure body")
+    call(run, "anchor", "3.90", expected=2)
+    call(run, "show", "../README.md", expected=2)
+    if args.rust:
+        print(call(run, "lab", "all").strip())
+    call(install, "--root", dest, "--remove")
+    require(not list(dest.iterdir()), "leftover skill links")
+    call(install, "--root", dest, "--router-only")
+    require("ral-handoff-slots" in call(run, "flow", "audio"), "router-only install")
+    call(install, "--root", dest, "--router-only", "--remove")
+print("Checked discovery, workflows, anchors, link conflicts, both install modes and removal.")

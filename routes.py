@@ -7,13 +7,15 @@ AREAS = (
     "Alternative designs",
 )
 FLOWS = {
+    "reuse": "join-workers exclusive-reset unread-drop stale-result",
+    "recovery": "owner-death poison-recovery mutex-boundary",
     "codegen": "inspect-codegen instruction-matrix ordering-layers ordering-experiment",
     "logging": "trace-events output-lock wait-cycle guard-scope",
     "audio": "callback-budget control-stream stale-result handoff-slots retire-buffer",
     "shutdown": "thread-start stop-flag channel-contract unread-drop join-workers",
     "publication": "access-conflict ordering-legality ordering-proof publish-payload release-chain handoff-slots",
     "counter": "atomic-width atomic-update cas-retry update-closure ticket-exhaustion stats-snapshot",
-    "initialization": "lazy-scalar init-winner init-pointer last-owner",
+    "initialization": "lazy-scalar init-winner init-pointer box-transfer last-owner",
     "diagnose": "trace-events wait-cycle predicate-wait park-interference visibility-latency ordering-experiment",
     "guard": "mutex-boundary wait-cycle guard-scope poison-recovery guard-capability forget-safe",
     "traits": "ownership-model cell-choice cell-access send-sync guard-capability",
@@ -27,11 +29,42 @@ FLOWS = {
     "performance": "mutex-benchmark false-sharing cas-traffic inspect-codegen ordering-experiment",
 }
 LABS = {
+    "reset": "exclusive-reset",
     "publish": "publish-payload", "increment": "atomic-update", "claim": "cas-retry",
     "cancel": "stale-result", "backpressure": "channel-contract", "reclaim": "retire-buffer",
     "predicate": "predicate-wait", "aba": "aba-identity", "guard": "guard-scope",
 }
+# Route precise API names before splitting queries into individual words.
+API = {
+    "box-transfer": "Box::into_raw Box::from_raw into_raw from_raw",
+    "exclusive-reset": "AtomicBool::get_mut AtomicUsize::get_mut AtomicUsize::into_inner",
+    "unique-mutation": "Arc::get_mut Arc::make_mut",
+    "poison-recovery": "PoisonError::into_inner",
+    "thread-start": "ThreadId std::thread::Builder",
+    "scoped-borrows": "thread::scope",
+    "join-workers": "JoinHandle thread::spawn",
+    "init-pointer": "AtomicPtr",
+    "wait-deadline": "FUTEX_CLOCK_REALTIME",
+    "futex-select": "FUTEX_WAIT_BITSET FUTEX_WAKE_BITSET",
+    "futex-operations": "FUTEX_CMP_REQUEUE FUTEX_WAKE_OP FUTEX_REQUEUE",
+    "weak-lifetime": "Arc::downgrade",
+    "weak-upgrade": "Weak::upgrade",
+    "priority-inversion": "FUTEX_LOCK_PI FUTEX_UNLOCK_PI FUTEX_TRYLOCK_PI",
+    "owner-death": "EOWNERDEAD ENOTRECOVERABLE",
+    "process-barrier": "membarrier FlushProcessWriteBuffers",
+}
+
 TERMS = {
+    "stop-flag": "AtomicBool",
+    "owner-death": "robust mutexes owner death",
+    "process-barrier": "process wide barriers asymmetric",
+    "exclusive-reset": "atomic exclusive reset",
+    "box-transfer": "box raw reclamation",
+    "weak-lifetime": "cyclic structures Arc cycles",
+    "join-workers": "joining threads JoinHandle",
+    "thread-start": "ThreadId naming spawn",
+    "slot-publication": "uninitialized memory",
+    "pthread-lifetime": "unmovable pthreads POSIX libpthread",
     "output-lock": "stdout logging println pipe",
     "raw-mutex": "RawMutex lock_api GuardMarker try_lock",
     "ordering-layers": "weak memory model hardware multicopy multi copy atomicity",

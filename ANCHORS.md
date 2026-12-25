@@ -34,7 +34,7 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 | 1.23 | [send-sync](skills/ral-send-sync/SKILL.md) |
 | 1.24 | [mutex-boundary](skills/ral-mutex-boundary/SKILL.md) · [wait-cycle](skills/ral-wait-cycle/SKILL.md) |
 | 1.25 | [guard-scope](skills/ral-guard-scope/SKILL.md) · [mutex-boundary](skills/ral-mutex-boundary/SKILL.md) · [poison-recovery](skills/ral-poison-recovery/SKILL.md) |
-| 1.26 | [poison-recovery](skills/ral-poison-recovery/SKILL.md) |
+| 1.26 | [owner-death](skills/ral-owner-death/SKILL.md) · [poison-recovery](skills/ral-poison-recovery/SKILL.md) |
 | 1.27 | [guard-scope](skills/ral-guard-scope/SKILL.md) · [output-lock](skills/ral-output-lock/SKILL.md) · [wait-cycle](skills/ral-wait-cycle/SKILL.md) |
 | 1.28 | [poison-recovery](skills/ral-poison-recovery/SKILL.md) · [reader-policy](skills/ral-reader-policy/SKILL.md) · [wait-cycle](skills/ral-wait-cycle/SKILL.md) |
 | 1.29 | [mutex-boundary](skills/ral-mutex-boundary/SKILL.md) · [reader-policy](skills/ral-reader-policy/SKILL.md) |
@@ -47,7 +47,7 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 
 | Anchor | Procedures |
 |---|---|
-| 2.0 | [atomic-width](skills/ral-atomic-width/SKILL.md) |
+| 2.0 | [atomic-width](skills/ral-atomic-width/SKILL.md) · [exclusive-reset](skills/ral-exclusive-reset/SKILL.md) |
 | 2.1 | [atomic-width](skills/ral-atomic-width/SKILL.md) · [control-stream](skills/ral-control-stream/SKILL.md) · [ordering-legality](skills/ral-ordering-legality/SKILL.md) |
 | 2.2 | [control-stream](skills/ral-control-stream/SKILL.md) · [stale-result](skills/ral-stale-result/SKILL.md) · [stop-flag](skills/ral-stop-flag/SKILL.md) |
 | 2.3 | [progress-wakeup](skills/ral-progress-wakeup/SKILL.md) · [visibility-latency](skills/ral-visibility-latency/SKILL.md) |
@@ -84,14 +84,14 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 | 3.13 | [lock-transfer](skills/ral-lock-transfer/SKILL.md) · [rmw-orders](skills/ral-rmw-orders/SKILL.md) |
 | 3.14 | [lock-transfer](skills/ral-lock-transfer/SKILL.md) |
 | 3.15 | [lock-transfer](skills/ral-lock-transfer/SKILL.md) |
-| 3.16 | [init-pointer](skills/ral-init-pointer/SKILL.md) |
-| 3.17 | [init-pointer](skills/ral-init-pointer/SKILL.md) |
+| 3.16 | [box-transfer](skills/ral-box-transfer/SKILL.md) · [init-pointer](skills/ral-init-pointer/SKILL.md) |
+| 3.17 | [box-transfer](skills/ral-box-transfer/SKILL.md) · [init-pointer](skills/ral-init-pointer/SKILL.md) |
 | 3.18 | [dependency-order](skills/ral-dependency-order/SKILL.md) |
 | 3.19 | [ordering-legality](skills/ral-ordering-legality/SKILL.md) · [sc-cycle](skills/ral-sc-cycle/SKILL.md) |
 | 3.20 | [sc-cycle](skills/ral-sc-cycle/SKILL.md) |
-| 3.21 | [fence-bridge](skills/ral-fence-bridge/SKILL.md) · [ordering-legality](skills/ral-ordering-legality/SKILL.md) |
+| 3.21 | [fence-bridge](skills/ral-fence-bridge/SKILL.md) · [ordering-legality](skills/ral-ordering-legality/SKILL.md) · [process-barrier](skills/ral-process-barrier/SKILL.md) |
 | 3.22 | [fence-bridge](skills/ral-fence-bridge/SKILL.md) |
-| 3.23 | [compiler-barrier](skills/ral-compiler-barrier/SKILL.md) |
+| 3.23 | [compiler-barrier](skills/ral-compiler-barrier/SKILL.md) · [process-barrier](skills/ral-process-barrier/SKILL.md) |
 | 3.24 | [compiler-barrier](skills/ral-compiler-barrier/SKILL.md) · [visibility-latency](skills/ral-visibility-latency/SKILL.md) |
 | 3.25 | [ordering-proof](skills/ral-ordering-proof/SKILL.md) |
 
@@ -118,10 +118,10 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 | 5.2 | [channel-contract](skills/ral-channel-contract/SKILL.md) · [predicate-wait](skills/ral-predicate-wait/SKILL.md) |
 | 5.3 | [slot-publication](skills/ral-slot-publication/SKILL.md) · [unread-drop](skills/ral-unread-drop/SKILL.md) |
 | 5.4 | [channel-states](skills/ral-channel-states/SKILL.md) · [slot-publication](skills/ral-slot-publication/SKILL.md) · [unread-drop](skills/ral-unread-drop/SKILL.md) |
-| 5.5 | [channel-states](skills/ral-channel-states/SKILL.md) · [slot-publication](skills/ral-slot-publication/SKILL.md) |
+| 5.5 | [channel-states](skills/ral-channel-states/SKILL.md) · [exclusive-reset](skills/ral-exclusive-reset/SKILL.md) · [slot-publication](skills/ral-slot-publication/SKILL.md) |
 | 5.6 | [channel-states](skills/ral-channel-states/SKILL.md) · [handoff-slots](skills/ral-handoff-slots/SKILL.md) |
 | 5.7 | [control-stream](skills/ral-control-stream/SKILL.md) · [forget-safe](skills/ral-forget-safe/SKILL.md) · [linear-endpoints](skills/ral-linear-endpoints/SKILL.md) · [retire-buffer](skills/ral-retire-buffer/SKILL.md) · [stale-result](skills/ral-stale-result/SKILL.md) · [unread-drop](skills/ral-unread-drop/SKILL.md) |
-| 5.8 | [borrowed-channel](skills/ral-borrowed-channel/SKILL.md) · [handoff-slots](skills/ral-handoff-slots/SKILL.md) · [unread-drop](skills/ral-unread-drop/SKILL.md) |
+| 5.8 | [borrowed-channel](skills/ral-borrowed-channel/SKILL.md) · [exclusive-reset](skills/ral-exclusive-reset/SKILL.md) · [handoff-slots](skills/ral-handoff-slots/SKILL.md) · [unread-drop](skills/ral-unread-drop/SKILL.md) |
 | 5.9 | [borrowed-channel](skills/ral-borrowed-channel/SKILL.md) |
 | 5.10 | [park-interference](skills/ral-park-interference/SKILL.md) · [queue-capacity](skills/ral-queue-capacity/SKILL.md) · [receiver-affinity](skills/ral-receiver-affinity/SKILL.md) · [wait-cycle](skills/ral-wait-cycle/SKILL.md) |
 | 5.11 | [park-interference](skills/ral-park-interference/SKILL.md) · [park-token](skills/ral-park-token/SKILL.md) · [receiver-affinity](skills/ral-receiver-affinity/SKILL.md) |
@@ -133,7 +133,7 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 |---|---|
 | 6.0 | [strong-count](skills/ral-strong-count/SKILL.md) |
 | 6.1 | [count-overflow](skills/ral-count-overflow/SKILL.md) · [last-owner](skills/ral-last-owner/SKILL.md) · [retire-buffer](skills/ral-retire-buffer/SKILL.md) · [send-sync](skills/ral-send-sync/SKILL.md) · [strong-count](skills/ral-strong-count/SKILL.md) |
-| 6.2 | [count-overflow](skills/ral-count-overflow/SKILL.md) |
+| 6.2 | [box-transfer](skills/ral-box-transfer/SKILL.md) · [count-overflow](skills/ral-count-overflow/SKILL.md) |
 | 6.3 | [arc-lifecycle-test](skills/ral-arc-lifecycle-test/SKILL.md) · [last-owner](skills/ral-last-owner/SKILL.md) |
 | 6.4 | [arc-lifecycle-test](skills/ral-arc-lifecycle-test/SKILL.md) |
 | 6.5 | [unique-mutation](skills/ral-unique-mutation/SKILL.md) · [uniqueness-handshake](skills/ral-uniqueness-handshake/SKILL.md) |
@@ -203,7 +203,7 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 | 8.7 | [futex-handshake](skills/ral-futex-handshake/SKILL.md) |
 | 8.8 | [futex-handshake](skills/ral-futex-handshake/SKILL.md) · [futex-operations](skills/ral-futex-operations/SKILL.md) · [futex-select](skills/ral-futex-select/SKILL.md) · [wait-deadline](skills/ral-wait-deadline/SKILL.md) |
 | 8.9 | [wait-any](skills/ral-wait-any/SKILL.md) |
-| 8.10 | [priority-inversion](skills/ral-priority-inversion/SKILL.md) |
+| 8.10 | [owner-death](skills/ral-owner-death/SKILL.md) · [priority-inversion](skills/ral-priority-inversion/SKILL.md) |
 | 8.11 | [darwin-lock](skills/ral-darwin-lock/SKILL.md) · [wait-backend](skills/ral-wait-backend/SKILL.md) |
 | 8.12 | [darwin-lock](skills/ral-darwin-lock/SKILL.md) |
 | 8.13 | [wait-backend](skills/ral-wait-backend/SKILL.md) · [windows-lock](skills/ral-windows-lock/SKILL.md) |
@@ -255,7 +255,7 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 | 10.0 | [semaphore-permits](skills/ral-semaphore-permits/SKILL.md) |
 | 10.1 | [semaphore-permits](skills/ral-semaphore-permits/SKILL.md) |
 | 10.2 | [semaphore-permits](skills/ral-semaphore-permits/SKILL.md) |
-| 10.3 | [handoff-slots](skills/ral-handoff-slots/SKILL.md) · [rcu-snapshot](skills/ral-rcu-snapshot/SKILL.md) · [retire-buffer](skills/ral-retire-buffer/SKILL.md) |
+| 10.3 | [handoff-slots](skills/ral-handoff-slots/SKILL.md) · [process-barrier](skills/ral-process-barrier/SKILL.md) · [rcu-snapshot](skills/ral-rcu-snapshot/SKILL.md) · [retire-buffer](skills/ral-retire-buffer/SKILL.md) |
 | 10.4 | [list-retirement](skills/ral-list-retirement/SKILL.md) |
 | 10.5 | [list-retirement](skills/ral-list-retirement/SKILL.md) |
 | 10.6 | [queue-handoff](skills/ral-queue-handoff/SKILL.md) |

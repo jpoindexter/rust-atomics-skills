@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from routes import FLOWS, LABS, TERMS, ANCHORS
+from routes import API, FLOWS, LABS, TERMS, ANCHORS
 
 
 def catalog():
@@ -39,6 +39,13 @@ def tokens(text):
 def search(rows, query):
     words = tokens(query)
     scores = []
+    paths = re.findall(r"[a-z0-9_]+(?:::[a-z0-9_]+)*", query.casefold())
+    # Match whole identifiers and qualified suffixes. Arc::get_mut and
+    # AtomicBool::get_mut must stay distinct even with an std:: prefix.
+    exact = {slug for slug, names in API.items()
+             for key in names.lower().split()
+             if any(path == key or ("::" in key and path.endswith("::" + key))
+                    for path in paths)}
     phrases = {"lost wakeup": "predicate-wait", "missed wake": "predicate-wait",
                "weak memory": "ordering-layers", "last arc": "retire-buffer",
                "lost update": "atomic-update"}
@@ -52,6 +59,8 @@ def search(rows, query):
         hints = tokens(TERMS.get(slug, ""))
         score = sum((6 if w in title else 4 if w in tags else 2 if w in desc else 0)
                     + (6 if w in hints else 0) for w in words)
+        if slug in exact:
+            score += 30
         if slug in preferred:
             score += 18
         if score:
@@ -68,7 +77,7 @@ def validate(rows):
         for heading in ("## Procedure", "## Check", "## Watch for", "## Deliver"):
             if heading not in row["text"]:
                 raise ValueError(f"Missing {heading} in {slug}")
-    linked = set(TERMS) | set(LABS.values())
+    linked = set(API) | set(TERMS) | set(LABS.values())
     for flow in FLOWS.values():
         linked.update(flow.split())
     if linked - rows.keys():
@@ -120,6 +129,9 @@ def main():
     modes = parser.add_subparsers(dest="cmd", required=True)
     modes.add_parser("list").add_argument("--chapter", type=int, choices=range(1, 11))
     modes.add_parser("find").add_argument("query", nargs="+")
+    index = modes.add_parser("index", help="follow index links in your local English EPUB")
+    index.add_argument("epub", type=Path)
+    index.add_argument("query", nargs="+")
     modes.add_parser("show").add_argument("slug")
     modes.add_parser("anchor").add_argument("ref")
     modes.add_parser("flows")
@@ -144,6 +156,15 @@ def main():
         if args.cmd == "labs":
             for name, slug in LABS.items():
                 print(f"{name:<16} ral-{slug} — {rows[slug]['title']}")
+            return
+        if args.cmd == "index":
+            from study_index import lookup
+
+            refs = lookup(args.epub, " ".join(args.query))
+            print("Related by heading. Check each trigger with show.")
+            for ref in refs:
+                steps = ["ral-" + slug for slug, row in rows.items() if ref in row["refs"]]
+                print(ref, *steps)
             return
         if args.cmd == "show":
             slug = args.slug.removeprefix("ral-")

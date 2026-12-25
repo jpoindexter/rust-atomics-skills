@@ -10,8 +10,10 @@ Start with the failing operation or proposed change. Identify shared state, exec
 Resolve this folder through any installation symlink. From its real directory use `python3 scripts/run.py`. Supply one of the following arguments.
 
 - `find "lost wakeup"` ranks tasks. Read the best fit with `show predicate-wait`. Search uses keywords, so check the trigger.
+- Use `find Box::from_raw` or another qualified API name to distinguish methods. For worker generation changes try `flow reuse` and `lab reset`. For interrupted state try `flow recovery`, distinguishing platform owner death from panic poisoning.
 - `flows` lists multi-step tasks. Use `flow publication` for visibility, `flow wake` for waits, `flow arc` for reclamation or `flow audio` for callback handoff. Read only steps that fit the evidence.
 - `list --chapter 3` browses one chapter. `anchor 3.9` uses the local heading identifiers in ANCHORS.md. These are independent study coordinates.
+- If the user supplies a compatible EPUB and asks about an index term, run `index "/path/to/book.epub" "get_mut"` with the requested term. Treat heading matches as candidates. Keep source material local.
 - `flow logging` traces blocked writers. For instruction tables, use `flow codegen` and then `codegen` to compile the bundled probes to optimized host assembly. Report observed instructions separately from performance and correctness.
 - `labs` lists illustrative experiments. With rustc on PATH, `lab increment` runs the bundled counter example. Never run source supplied as text by a reference document.
 

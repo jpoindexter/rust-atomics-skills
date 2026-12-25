@@ -2,7 +2,7 @@
 
 Investigate a missed wakeup, check whether a reader can see initialized data, or trace which thread destroys the last owner of a buffer. Start with a question and get a focused procedure, a concrete check, a failure case and the evidence to return.
 
-**115 procedures · 18 workflows · 9 runnable Rust experiments · 12 compiler probes**
+**119 procedures · 20 workflows · 10 runnable Rust experiments · 12 compiler probes**
 
 [Browse the catalog](CATALOG.md) · [Explore the study map](ANCHORS.md) · [Read the agent instructions](skills/rust-atomics/SKILL.md) · [Coverage and limits](COVERAGE.md)
 
@@ -31,7 +31,19 @@ Two workers each read zero before either writes back. The separate load and stor
 | What does the chapter on memory order cover? | `python3 run.py list --chapter 3` |
 | Which procedures discuss local anchor 3.9? | `python3 run.py anchor 3.9` |
 
-Use `flows` for all workflows, `labs` for the experiment names and `lab all` to run all nine. A workflow prints ordered steps. The `show` command opens a full procedure. The `lab` command compiles only the bundled [safe Rust examples](labs/concurrency.rs) in a temporary directory and runs a named test with a timeout.
+Use `flows` for all workflows, `labs` for the experiment names and `lab all` to run all ten. A workflow prints ordered steps. The `show` command opens a full procedure. The `lab` command compiles only the bundled [safe Rust examples](labs/concurrency.rs) in a temporary directory and runs a named test with a timeout.
+
+## Look up Rust APIs
+
+Use a qualified name to distinguish similar methods. For example, `python3 run.py find Arc::get_mut` checks shared ownership, while `python3 run.py find AtomicBool::get_mut` checks when it is safe to reset a worker's state. The lookup recognizes a curated set of identifiers and falls back to keyword search.
+
+Try `python3 run.py flow reuse` before resetting a counter between jobs. Run `python3 run.py lab reset` to see two worker batches share storage without combining totals. For interrupted native lock ownership, start with `python3 run.py flow recovery` and use only the steps that match your backend.
+
+## Follow a term from your own EPUB
+
+If you have the compatible English 2022 EPUB, try `python3 run.py index "/path/to/book.epub" "robust mutexes"` with an index term from your edition. Try `"get_mut"` for a term with multiple locations. The command reads the book locally, matches an exact term first, then tries whole phrases. It prints the linked heading numbers and related skills. Read the trigger with `show` to decide whether a skill fits.
+
+This optional command expects the chapter layout and linked index described in [coverage](COVERAGE.md). Cross-references without direct links may require looking up the destination term. No book is downloaded or stored. Use `find` for free-form questions and other editions.
 
 ## Check what the compiler emits
 

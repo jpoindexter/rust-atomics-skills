@@ -187,3 +187,21 @@ fn guard() {
     });
     println!("The second thread could not acquire until the original guard was released.");
 }
+
+#[test]
+fn reset() {
+    let mut count = AtomicUsize::new(0);
+    for workers in [5, 2] {
+        *count.get_mut() = 0;
+        thread::scope(|scope| {
+            for _ in 0..workers {
+                scope.spawn(|| {
+                    count.fetch_add(1, Relaxed);
+                });
+            }
+        });
+        assert_eq!(*count.get_mut(), workers);
+        println!("Joined {workers} workers before inspecting the counter.");
+    }
+    assert_eq!(count.into_inner(), 2);
+}

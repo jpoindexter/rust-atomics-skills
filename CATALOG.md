@@ -60,11 +60,13 @@ Tasks appear once under their first anchor. Search all references with the runne
 | [ral-rmw-orders](skills/ral-rmw-orders/SKILL.md) | Choose ordering for each half of an atomic update |  |
 | [ral-release-chain](skills/ral-release-chain/SKILL.md) | Trace release sequences through updates |  |
 | [ral-lock-transfer](skills/ral-lock-transfer/SKILL.md) | Prove visibility across lock ownership transfers |  |
+| [ral-box-transfer](skills/ral-box-transfer/SKILL.md) | Track ownership across Box pointer conversions |  |
 | [ral-init-pointer](skills/ral-init-pointer/SKILL.md) | Account for every path through pointer publication |  |
 | [ral-dependency-order](skills/ral-dependency-order/SKILL.md) | Replace informal dependency arguments |  |
 | [ral-sc-cycle](skills/ral-sc-cycle/SKILL.md) | Test a proposed outcome against sequential consistency |  |
 | [ral-fence-bridge](skills/ral-fence-bridge/SKILL.md) | Find the atomic bridge across fences |  |
 | [ral-compiler-barrier](skills/ral-compiler-barrier/SKILL.md) | Distinguish compiler barriers from thread synchronization |  |
+| [ral-process-barrier](skills/ral-process-barrier/SKILL.md) | Check an asymmetric process-wide barrier proposal |  |
 | [ral-visibility-latency](skills/ral-visibility-latency/SKILL.md) | Separate a publication guarantee from a response deadline |  |
 
 ## 4. Exclusive access
@@ -85,6 +87,7 @@ Tasks appear once under their first anchor. Search all references with the runne
 | [ral-slot-publication](skills/ral-slot-publication/SKILL.md) | Publish one initialized value through a shared slot |  |
 | [ral-unread-drop](skills/ral-unread-drop/SKILL.md) | Account for unread payload destruction |  |
 | [ral-channel-states](skills/ral-channel-states/SKILL.md) | Model one-shot channel state transitions |  |
+| [ral-exclusive-reset](skills/ral-exclusive-reset/SKILL.md) | Reset an atomic only after regaining exclusive access | reset |
 | [ral-linear-endpoints](skills/ral-linear-endpoints/SKILL.md) | Encode one-use endpoints in Rust types |  |
 | [ral-retire-buffer](skills/ral-retire-buffer/SKILL.md) | Keep final buffer disposal off a time-critical thread | reclaim |
 | [ral-borrowed-channel](skills/ral-borrowed-channel/SKILL.md) | Reuse a borrowed channel without reallocating |  |
@@ -135,6 +138,7 @@ Tasks appear once under their first anchor. Search all references with the runne
 | [ral-futex-operations](skills/ral-futex-operations/SKILL.md) | Choose a compound futex operation |  |
 | [ral-futex-select](skills/ral-futex-select/SKILL.md) | Route masked wakeups |  |
 | [ral-wait-any](skills/ral-wait-any/SKILL.md) | Wait for any of several state changes |  |
+| [ral-owner-death](skills/ral-owner-death/SKILL.md) | Handle a lock owner that exits during an update |  |
 | [ral-priority-inversion](skills/ral-priority-inversion/SKILL.md) | Trace priority inversion |  |
 | [ral-darwin-lock](skills/ral-darwin-lock/SKILL.md) | Check a Darwin lock substitution |  |
 | [ral-windows-lock](skills/ral-windows-lock/SKILL.md) | Match Windows synchronization to ownership |  |

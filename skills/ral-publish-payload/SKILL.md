@@ -31,4 +31,4 @@ Further reading · Mara Bos, *Rust Atomics and Locks* (2022), ch. 3.
 
 Study anchors — 3.9 3.10 3.11
 
-Keywords — release acquire publish payload ready flag producer consumer buffer handoff
+Keywords — AtomicBool release acquire publish payload ready flag producer consumer buffer handoff

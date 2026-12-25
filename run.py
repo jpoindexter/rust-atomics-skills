@@ -96,6 +96,25 @@ def lab(name):
             raise ValueError("Unexpected number of executed probes")
 
 
+def codegen():
+    """Compile only the bundled probes. Leave alias and helper directives visible."""
+    version = subprocess.check_output(["rustc", "-vV"], text=True, timeout=15)
+    flags = ["--edition=2021", "--crate-type=lib", "--emit=asm", "-O", "-Dwarnings"]
+    with TemporaryDirectory(prefix="rust-atomics-") as tmp:
+        output = Path(tmp) / "codegen.s"
+        subprocess.run(["rustc", *flags, ROOT / "labs/codegen.rs", "-o", output],
+                       timeout=60, check=True)
+        asm = output.read_text(encoding="utf-8")
+        source = (ROOT / "labs/codegen.rs").read_text(encoding="utf-8")
+        probes = re.findall(r"^pub fn (\w+)\(", source, re.MULTILINE)
+        missing = [name for name in probes if name not in asm]
+        if not probes or missing:
+            raise ValueError(f"Check compiler output for missing probe symbols: {missing}")
+        print(version.strip())
+        print("rustc", *flags, "labs/codegen.rs")
+        print(asm, end="")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="cmd", required=True)
@@ -107,12 +126,15 @@ def main():
     modes.add_parser("flow").add_argument("name", choices=sorted(FLOWS))
     modes.add_parser("labs")
     modes.add_parser("lab").add_argument("name", choices=["all", *sorted(LABS)])
+    modes.add_parser("codegen", help="print optimized host assembly for the bundled atomic probes")
     modes.add_parser("check")
     args = parser.parse_args()
     try:
         rows = catalog()
         if args.cmd == "lab":
             return lab(args.name)
+        if args.cmd == "codegen":
+            return codegen()
         if args.cmd == "check":
             return validate(rows)
         if args.cmd == "flows":

@@ -12,12 +12,14 @@ The five audio and application studies on callback budgets, stale results, retir
 
 ## Figures and extraction limits
 
-All 15 technical figures were inspected visually. Local Unlimited OCR processed each figure in a page with adjacent text. It identified image regions and surrounding text but did not reliably recover diagram semantics. The processor table was also divided into five regions after the whole-table run reached its token limit. Some instruction names were misread. For architecture questions, check actual compiler output and target features. The original book, figure images and temporary transcripts are excluded from this repository.
+All 15 technical figures were inspected visually. Local Unlimited OCR processed each figure in a page with adjacent text. It identified image regions and surrounding text but did not reliably recover diagram semantics. The processor table was also divided into five regions after the whole-table run reached its token limit. A further six-section OCR pass recovered more cells but treated part of the update row as an image. Some instruction names were misread. For architecture questions, check actual compiler output and target features. The original book, figure images and temporary transcripts are excluded from this repository.
 
 ## Verification
 
 - `python3 run.py check` checks headings, route targets, anchor coverage and lab names.
 - `python3 scripts/check.py` exercises keyword ranking, link conflicts, installation, removal, the installed entry point, a workflow, anchor resolution and invalid input.
 - `python3 scripts/check.py --rust` also builds and runs nine original Rust experiments. They cover publication, lost updates, permit exhaustion, stale completion, backpressure, final drop, predicate waiting, identity reuse and guard lifetime.
+
+- `python3 run.py codegen` compiles twelve probes covering loads, stores, exchange, fetch-add, compare-exchange and fences. The Rust check requires all probe names in the optimized listing and accepts aliases. It does not prescribe opcodes across targets.
 
 A passing experiment covers the demonstrated schedule. Neither the examples nor the map prove an implementation safe under every interleaving. Validate target-specific claims against the intended compiler, operating system and hardware. No live audio, hardware measurements or production application changes are part of these checks.

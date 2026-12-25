@@ -11,6 +11,7 @@ Tasks appear once under their first anchor. Search all references with the runne
 | [ral-join-workers](skills/ral-join-workers/SKILL.md) | Account for every worker at shutdown |  |
 | [ral-thread-start](skills/ral-thread-start/SKILL.md) | Separate worker creation failure from execution failure |  |
 | [ral-trace-events](skills/ral-trace-events/SKILL.md) | Separate observation order from execution order |  |
+| [ral-output-lock](skills/ral-output-lock/SKILL.md) | Trace hidden dependencies on the output stream |  |
 | [ral-scoped-borrows](skills/ral-scoped-borrows/SKILL.md) | Borrow local data across bounded workers |  |
 | [ral-forget-safe](skills/ral-forget-safe/SKILL.md) | Check soundness without destructor execution |  |
 | [ral-ownership-model](skills/ral-ownership-model/SKILL.md) | Choose an ownership model for shared configuration |  |
@@ -53,6 +54,7 @@ Tasks appear once under their first anchor. Search all references with the runne
 | [ral-ordering-proof](skills/ral-ordering-proof/SKILL.md) | Draw an ordering proof for shared data |  |
 | [ral-spawn-join](skills/ral-spawn-join/SKILL.md) | Use thread lifecycle boundaries correctly |  |
 | [ral-relaxed-history](skills/ral-relaxed-history/SKILL.md) | Test whether relaxed observations fit one history |  |
+| [ral-value-origin](skills/ral-value-origin/SKILL.md) | Trace a circular justification for a relaxed read |  |
 | [ral-handoff-slots](skills/ral-handoff-slots/SKILL.md) | Check both directions of a reusable slot handoff |  |
 | [ral-publish-payload](skills/ral-publish-payload/SKILL.md) | Publish a payload through a readiness indicator | publish |
 | [ral-rmw-orders](skills/ral-rmw-orders/SKILL.md) | Choose ordering for each half of an atomic update |  |
@@ -63,6 +65,7 @@ Tasks appear once under their first anchor. Search all references with the runne
 | [ral-sc-cycle](skills/ral-sc-cycle/SKILL.md) | Test a proposed outcome against sequential consistency |  |
 | [ral-fence-bridge](skills/ral-fence-bridge/SKILL.md) | Find the atomic bridge across fences |  |
 | [ral-compiler-barrier](skills/ral-compiler-barrier/SKILL.md) | Distinguish compiler barriers from thread synchronization |  |
+| [ral-visibility-latency](skills/ral-visibility-latency/SKILL.md) | Separate a publication guarantee from a response deadline |  |
 
 ## 4. Exclusive access
 
@@ -118,6 +121,7 @@ Tasks appear once under their first anchor. Search all references with the runne
 | [ral-arm-order-cost](skills/ral-arm-order-cost/SKILL.md) | Verify acquire and release placement on ARM |  |
 | [ral-ordering-experiment](skills/ral-ordering-experiment/SKILL.md) | Design a defined-behavior ordering experiment |  |
 | [ral-fence-codegen](skills/ral-fence-codegen/SKILL.md) | Account for fence cost across processor families |  |
+| [ral-instruction-matrix](skills/ral-instruction-matrix/SKILL.md) | Reconcile an atomic instruction table with a real build |  |
 
 ## 8. Operating system waits
 
@@ -141,6 +145,7 @@ Tasks appear once under their first anchor. Search all references with the runne
 | Procedure | Task | Lab |
 |---|---|---|
 | [ral-parked-mutex](skills/ral-parked-mutex/SKILL.md) | Separate mutex ownership from sleeping |  |
+| [ral-raw-mutex](skills/ral-raw-mutex/SKILL.md) | Check the contract between a raw mutex and a guard adapter |  |
 | [ral-mutex-contention-bit](skills/ral-mutex-contention-bit/SKILL.md) | Preserve the wake obligation |  |
 | [ral-mutex-benchmark](skills/ral-mutex-benchmark/SKILL.md) | Measure a lock optimization against a baseline |  |
 | [ral-condvar-generation](skills/ral-condvar-generation/SKILL.md) | Carry a condition change across unlock |  |

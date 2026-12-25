@@ -12,7 +12,7 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 | 1.1 | [join-workers](skills/ral-join-workers/SKILL.md) |
 | 1.2 | [join-workers](skills/ral-join-workers/SKILL.md) |
 | 1.3 | [join-workers](skills/ral-join-workers/SKILL.md) · [thread-start](skills/ral-thread-start/SKILL.md) · [trace-events](skills/ral-trace-events/SKILL.md) |
-| 1.4 | [join-workers](skills/ral-join-workers/SKILL.md) · [scoped-borrows](skills/ral-scoped-borrows/SKILL.md) · [thread-start](skills/ral-thread-start/SKILL.md) · [trace-events](skills/ral-trace-events/SKILL.md) |
+| 1.4 | [join-workers](skills/ral-join-workers/SKILL.md) · [output-lock](skills/ral-output-lock/SKILL.md) · [scoped-borrows](skills/ral-scoped-borrows/SKILL.md) · [thread-start](skills/ral-thread-start/SKILL.md) · [trace-events](skills/ral-trace-events/SKILL.md) |
 | 1.5 | [thread-start](skills/ral-thread-start/SKILL.md) |
 | 1.6 | [scoped-borrows](skills/ral-scoped-borrows/SKILL.md) |
 | 1.7 | [forget-safe](skills/ral-forget-safe/SKILL.md) · [scoped-borrows](skills/ral-scoped-borrows/SKILL.md) |
@@ -35,7 +35,7 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 | 1.24 | [mutex-boundary](skills/ral-mutex-boundary/SKILL.md) · [wait-cycle](skills/ral-wait-cycle/SKILL.md) |
 | 1.25 | [guard-scope](skills/ral-guard-scope/SKILL.md) · [mutex-boundary](skills/ral-mutex-boundary/SKILL.md) · [poison-recovery](skills/ral-poison-recovery/SKILL.md) |
 | 1.26 | [poison-recovery](skills/ral-poison-recovery/SKILL.md) |
-| 1.27 | [guard-scope](skills/ral-guard-scope/SKILL.md) · [wait-cycle](skills/ral-wait-cycle/SKILL.md) |
+| 1.27 | [guard-scope](skills/ral-guard-scope/SKILL.md) · [output-lock](skills/ral-output-lock/SKILL.md) · [wait-cycle](skills/ral-wait-cycle/SKILL.md) |
 | 1.28 | [poison-recovery](skills/ral-poison-recovery/SKILL.md) · [reader-policy](skills/ral-reader-policy/SKILL.md) · [wait-cycle](skills/ral-wait-cycle/SKILL.md) |
 | 1.29 | [mutex-boundary](skills/ral-mutex-boundary/SKILL.md) · [reader-policy](skills/ral-reader-policy/SKILL.md) |
 | 1.30 | [park-token](skills/ral-park-token/SKILL.md) · [predicate-wait](skills/ral-predicate-wait/SKILL.md) |
@@ -50,7 +50,7 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 | 2.0 | [atomic-width](skills/ral-atomic-width/SKILL.md) |
 | 2.1 | [atomic-width](skills/ral-atomic-width/SKILL.md) · [control-stream](skills/ral-control-stream/SKILL.md) · [ordering-legality](skills/ral-ordering-legality/SKILL.md) |
 | 2.2 | [control-stream](skills/ral-control-stream/SKILL.md) · [stale-result](skills/ral-stale-result/SKILL.md) · [stop-flag](skills/ral-stop-flag/SKILL.md) |
-| 2.3 | [progress-wakeup](skills/ral-progress-wakeup/SKILL.md) |
+| 2.3 | [progress-wakeup](skills/ral-progress-wakeup/SKILL.md) · [visibility-latency](skills/ral-visibility-latency/SKILL.md) |
 | 2.4 | [progress-wakeup](skills/ral-progress-wakeup/SKILL.md) |
 | 2.5 | [lazy-scalar](skills/ral-lazy-scalar/SKILL.md) |
 | 2.6 | [atomic-update](skills/ral-atomic-update/SKILL.md) |
@@ -75,8 +75,8 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 | 3.4 | [ordering-proof](skills/ral-ordering-proof/SKILL.md) |
 | 3.5 | [spawn-join](skills/ral-spawn-join/SKILL.md) |
 | 3.6 | [spawn-join](skills/ral-spawn-join/SKILL.md) |
-| 3.7 | [relaxed-history](skills/ral-relaxed-history/SKILL.md) |
-| 3.8 | [relaxed-history](skills/ral-relaxed-history/SKILL.md) |
+| 3.7 | [relaxed-history](skills/ral-relaxed-history/SKILL.md) · [value-origin](skills/ral-value-origin/SKILL.md) |
+| 3.8 | [relaxed-history](skills/ral-relaxed-history/SKILL.md) · [value-origin](skills/ral-value-origin/SKILL.md) |
 | 3.9 | [handoff-slots](skills/ral-handoff-slots/SKILL.md) · [ordering-legality](skills/ral-ordering-legality/SKILL.md) · [publish-payload](skills/ral-publish-payload/SKILL.md) · [rmw-orders](skills/ral-rmw-orders/SKILL.md) · [stale-result](skills/ral-stale-result/SKILL.md) |
 | 3.10 | [publish-payload](skills/ral-publish-payload/SKILL.md) |
 | 3.11 | [publish-payload](skills/ral-publish-payload/SKILL.md) |
@@ -92,7 +92,7 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 | 3.21 | [fence-bridge](skills/ral-fence-bridge/SKILL.md) · [ordering-legality](skills/ral-ordering-legality/SKILL.md) |
 | 3.22 | [fence-bridge](skills/ral-fence-bridge/SKILL.md) |
 | 3.23 | [compiler-barrier](skills/ral-compiler-barrier/SKILL.md) |
-| 3.24 | [compiler-barrier](skills/ral-compiler-barrier/SKILL.md) |
+| 3.24 | [compiler-barrier](skills/ral-compiler-barrier/SKILL.md) · [visibility-latency](skills/ral-visibility-latency/SKILL.md) |
 | 3.25 | [ordering-proof](skills/ral-ordering-proof/SKILL.md) |
 
 ## 4. Exclusive access
@@ -106,7 +106,7 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 | 4.4 | [spin-budget](skills/ral-spin-budget/SKILL.md) · [spin-handoff](skills/ral-spin-handoff/SKILL.md) |
 | 4.5 | [spin-handoff](skills/ral-spin-handoff/SKILL.md) |
 | 4.6 | [cell-access](skills/ral-cell-access/SKILL.md) · [guard-capability](skills/ral-guard-capability/SKILL.md) · [send-sync](skills/ral-send-sync/SKILL.md) |
-| 4.7 | [forget-safe](skills/ral-forget-safe/SKILL.md) · [guard-capability](skills/ral-guard-capability/SKILL.md) |
+| 4.7 | [forget-safe](skills/ral-forget-safe/SKILL.md) · [guard-capability](skills/ral-guard-capability/SKILL.md) · [raw-mutex](skills/ral-raw-mutex/SKILL.md) |
 | 4.8 | [guard-capability](skills/ral-guard-capability/SKILL.md) · [spin-budget](skills/ral-spin-budget/SKILL.md) |
 
 ## 5. Channels and slot ownership
@@ -153,7 +153,7 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 | 7.0 | [inspect-codegen](skills/ral-inspect-codegen/SKILL.md) |
 | 7.1 | [inspect-codegen](skills/ral-inspect-codegen/SKILL.md) |
 | 7.2 | [inspect-codegen](skills/ral-inspect-codegen/SKILL.md) |
-| 7.3 | [inspect-codegen](skills/ral-inspect-codegen/SKILL.md) |
+| 7.3 | [inspect-codegen](skills/ral-inspect-codegen/SKILL.md) · [instruction-matrix](skills/ral-instruction-matrix/SKILL.md) |
 | 7.4 | [access-width](skills/ral-access-width/SKILL.md) |
 | 7.5 | [access-width](skills/ral-access-width/SKILL.md) |
 | 7.6 | [x86-rmw](skills/ral-x86-rmw/SKILL.md) |
@@ -162,8 +162,8 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 | 7.9 | [x86-rmw](skills/ral-x86-rmw/SKILL.md) |
 | 7.10 | [exclusive-retry](skills/ral-exclusive-retry/SKILL.md) |
 | 7.11 | [exclusive-retry](skills/ral-exclusive-retry/SKILL.md) |
-| 7.12 | [arm-features](skills/ral-arm-features/SKILL.md) |
-| 7.13 | [exclusive-retry](skills/ral-exclusive-retry/SKILL.md) |
+| 7.12 | [arm-features](skills/ral-arm-features/SKILL.md) · [instruction-matrix](skills/ral-instruction-matrix/SKILL.md) |
+| 7.13 | [exclusive-retry](skills/ral-exclusive-retry/SKILL.md) · [instruction-matrix](skills/ral-instruction-matrix/SKILL.md) |
 | 7.14 | [exclusive-retry](skills/ral-exclusive-retry/SKILL.md) |
 | 7.15 | [arm-features](skills/ral-arm-features/SKILL.md) |
 | 7.16 | [coherence-map](skills/ral-coherence-map/SKILL.md) |
@@ -181,13 +181,13 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 | 7.28 | [x86-order-cost](skills/ral-x86-order-cost/SKILL.md) |
 | 7.29 | [arm-order-cost](skills/ral-arm-order-cost/SKILL.md) |
 | 7.30 | [arm-order-cost](skills/ral-arm-order-cost/SKILL.md) |
-| 7.31 | [arm-features](skills/ral-arm-features/SKILL.md) · [arm-order-cost](skills/ral-arm-order-cost/SKILL.md) |
-| 7.32 | [ordering-experiment](skills/ral-ordering-experiment/SKILL.md) · [trace-events](skills/ral-trace-events/SKILL.md) |
+| 7.31 | [arm-features](skills/ral-arm-features/SKILL.md) · [arm-order-cost](skills/ral-arm-order-cost/SKILL.md) · [instruction-matrix](skills/ral-instruction-matrix/SKILL.md) |
+| 7.32 | [ordering-experiment](skills/ral-ordering-experiment/SKILL.md) · [trace-events](skills/ral-trace-events/SKILL.md) · [visibility-latency](skills/ral-visibility-latency/SKILL.md) |
 | 7.33 | [ordering-experiment](skills/ral-ordering-experiment/SKILL.md) |
 | 7.34 | [ordering-experiment](skills/ral-ordering-experiment/SKILL.md) |
-| 7.35 | [fence-codegen](skills/ral-fence-codegen/SKILL.md) |
+| 7.35 | [fence-codegen](skills/ral-fence-codegen/SKILL.md) · [instruction-matrix](skills/ral-instruction-matrix/SKILL.md) |
 | 7.36 | [fence-codegen](skills/ral-fence-codegen/SKILL.md) · [inspect-codegen](skills/ral-inspect-codegen/SKILL.md) |
-| 7.37 | [fence-codegen](skills/ral-fence-codegen/SKILL.md) · [inspect-codegen](skills/ral-inspect-codegen/SKILL.md) |
+| 7.37 | [fence-codegen](skills/ral-fence-codegen/SKILL.md) · [inspect-codegen](skills/ral-inspect-codegen/SKILL.md) · [instruction-matrix](skills/ral-instruction-matrix/SKILL.md) |
 
 ## 8. Operating system waits
 
@@ -196,7 +196,7 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 | 8.0 | [wait-backend](skills/ral-wait-backend/SKILL.md) |
 | 8.1 | [wait-backend](skills/ral-wait-backend/SKILL.md) |
 | 8.2 | [pthread-lifetime](skills/ral-pthread-lifetime/SKILL.md) · [recursive-access](skills/ral-recursive-access/SKILL.md) · [wait-deadline](skills/ral-wait-deadline/SKILL.md) |
-| 8.3 | [pthread-lifetime](skills/ral-pthread-lifetime/SKILL.md) |
+| 8.3 | [pthread-lifetime](skills/ral-pthread-lifetime/SKILL.md) · [raw-mutex](skills/ral-raw-mutex/SKILL.md) |
 | 8.4 | [pthread-lifetime](skills/ral-pthread-lifetime/SKILL.md) · [recursive-access](skills/ral-recursive-access/SKILL.md) |
 | 8.5 | [futex-handshake](skills/ral-futex-handshake/SKILL.md) · [wait-backend](skills/ral-wait-backend/SKILL.md) |
 | 8.6 | [futex-handshake](skills/ral-futex-handshake/SKILL.md) |
@@ -225,7 +225,7 @@ Try `python3 run.py anchor 3.9` or [browse by task](CATALOG.md).
 | 9.3 | [parked-mutex](skills/ral-parked-mutex/SKILL.md) |
 | 9.4 | [parked-mutex](skills/ral-parked-mutex/SKILL.md) |
 | 9.5 | [parked-mutex](skills/ral-parked-mutex/SKILL.md) |
-| 9.6 | [parked-mutex](skills/ral-parked-mutex/SKILL.md) |
+| 9.6 | [parked-mutex](skills/ral-parked-mutex/SKILL.md) · [raw-mutex](skills/ral-raw-mutex/SKILL.md) |
 | 9.7 | [mutex-contention-bit](skills/ral-mutex-contention-bit/SKILL.md) |
 | 9.8 | [mutex-contention-bit](skills/ral-mutex-contention-bit/SKILL.md) |
 | 9.9 | [spin-budget](skills/ral-spin-budget/SKILL.md) |

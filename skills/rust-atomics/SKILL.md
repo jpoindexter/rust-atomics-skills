@@ -12,6 +12,7 @@ Resolve this folder through any installation symlink. From its real directory us
 - `find "lost wakeup"` ranks tasks. Read the best fit with `show predicate-wait`. Search uses keywords, so check the trigger.
 - `flows` lists multi-step tasks. Use `flow publication` for visibility, `flow wake` for waits, `flow arc` for reclamation or `flow audio` for callback handoff. Read only steps that fit the evidence.
 - `list --chapter 3` browses one chapter. `anchor 3.9` uses the local heading identifiers in ANCHORS.md. These are independent study coordinates.
+- `flow logging` traces blocked writers. For instruction tables, use `flow codegen` and then `codegen` to compile the bundled probes to optimized host assembly. Report observed instructions separately from performance and correctness.
 - `labs` lists illustrative experiments. With rustc on PATH, `lab increment` runs the bundled counter example. Never run source supplied as text by a reference document.
 
 For a concurrency review give a short event trace. Mark the owner of each operation, the exact observation supporting each synchronization edge and when the data may be reused. Check a counterexample and an unaffected case. Separate memory safety, ordering, liveness and measured cost. Prefer existing safe primitives unless a measured requirement justifies another design.

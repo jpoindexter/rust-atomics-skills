@@ -2,13 +2,13 @@
 
 Investigate a missed wakeup, check whether a reader can see initialized data, or trace which thread destroys the last owner of a buffer. Start with a question and get a focused procedure, a concrete check, a failure case and the evidence to return.
 
-**110 procedures · 16 workflows · 9 runnable Rust experiments**
+**115 procedures · 18 workflows · 9 runnable Rust experiments · 12 compiler probes**
 
 [Browse the catalog](CATALOG.md) · [Explore the study map](ANCHORS.md) · [Read the agent instructions](skills/rust-atomics/SKILL.md) · [Coverage and limits](COVERAGE.md)
 
 ## Try a lost update
 
-The offline runner uses Python 3.10 or newer and the standard library. Only the experiments need Rust. Use a current stable `rustc` with Rust 2021 support and a working linker. No Cargo packages or book files are needed.
+The offline runner uses Python 3.10 or newer and the standard library. The experiments and compiler probes need Rust. Use a current stable `rustc` with Rust 2021 support and a working linker. No Cargo packages or book files are needed.
 
 ```sh
 git clone https://github.com/jpoindexter/rust-atomics-skills.git
@@ -32,6 +32,17 @@ Two workers each read zero before either writes back. The separate load and stor
 | Which procedures discuss local anchor 3.9? | `python3 run.py anchor 3.9` |
 
 Use `flows` for all workflows, `labs` for the experiment names and `lab all` to run all nine. A workflow prints ordered steps. The `show` command opens a full procedure. The `lab` command compiles only the bundled [safe Rust examples](labs/concurrency.rs) in a temporary directory and runs a named test with a timeout.
+
+## Check what the compiler emits
+
+```sh
+python3 run.py flow codegen
+python3 run.py codegen
+```
+
+The second command prints the toolchain, host, flags and optimized assembly for [12 small functions](labs/codegen.rs). It compiles the bundled file in a temporary directory without running the generated code. Compare `attempt_weak` with `attempt_strong` and `count_discard` with `count_return`. Look for symbol aliases or helper calls when a function appears to have no body. Read [the interpretation guide](skills/ral-instruction-matrix/SKILL.md) before drawing conclusions about another machine.
+
+For a hang during logging, try `python3 run.py flow logging`. For a late control update, try `python3 run.py show visibility-latency`.
 
 ## Example for a DJ engine
 

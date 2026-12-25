@@ -38,6 +38,10 @@ with tempfile.TemporaryDirectory() as folder:
     call(install, "--root", dest, "--check")
     run = dest / "rust-atomics/scripts/run.py"
     for query, task in {
+        "stdout lock": "output-lock", "RawMutex lock_api": "raw-mutex",
+        "visibility latency": "visibility-latency", "out of thin air": "value-origin",
+        "other multi copy atomicity": "ordering-layers", "instruction matrix": "instruction-matrix",
+        "compare Rust atomic instructions on this machine": "instruction-matrix",
         "lost wakeup": "predicate-wait", "ABA": "aba-identity", "stale track load": "stale-result",
         "drop last Arc on audio thread": "retire-buffer", "false sharing": "false-sharing",
         "rust audio callback glitches": "callback-budget", "release acquire publication": "publish-payload",
@@ -51,6 +55,10 @@ with tempfile.TemporaryDirectory() as folder:
     call(run, "show", "../README.md", expected=2)
     if args.rust:
         print(call(run, "lab", "all").strip())
+        listing = call(run, "codegen")
+        require(all(name in listing for name in ("host:", "count_return", "count_discard",
+                                                  "attempt_weak", "attempt_strong")), "assembly")
+        print("Verified optimized compiler listing through the installed runner.")
     call(install, "--root", dest, "--remove")
     require(not list(dest.iterdir()), "leftover skill links")
     call(install, "--root", dest, "--router-only")
